@@ -1,5 +1,5 @@
 // Borderfall offline cache: after one visit on Wi-Fi, the game runs with no internet.
-const CACHE = 'borderfall-v2.6.3';
+const CACHE = 'borderfall-v2.7.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

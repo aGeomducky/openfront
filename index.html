@@ -187,6 +187,13 @@ input[type=range]{accent-color:var(--blue)}
 #feed .btns{display:flex;gap:6px;margin-top:6px}
 #feed .btns button{border:0;border-radius:6px;padding:6px 12px;font-weight:700;background:var(--blue);color:#fff}
 #feed .btns button.no{background:#334155}
+body.split #bottom{left:25%;width:min(480px,calc(50vw - 16px))}body.split #bottom2{left:75%}
+body.split #pinfo{display:none}body.split #feed{bottom:auto;top:calc(64px + var(--st));left:50%;right:auto;transform:translateX(-50%);width:300px;flex-direction:column;opacity:.92}body.split #bottom2{left:75%!important}body.split #bottom{left:25%!important;width:min(480px,calc(50vw - 16px))!important}body.split #bottom2{width:min(480px,calc(50vw - 16px))!important}body.split #lowWarn,body.split #lowWarn2{right:auto;width:50vw}body.split #lowWarn2{left:50vw;inset:0 0 0 auto}
+#lowWarn2{position:fixed;inset:0 0 0 50vw;pointer-events:none!important;opacity:0;box-shadow:inset 0 0 70px 14px rgba(255,214,30,.45);transition:opacity .6s}
+#lowWarn2.on{animation:lowp 2.6s ease-in-out infinite}#lowWarn2.crit{animation:lowp 1.2s ease-in-out infinite;box-shadow:inset 0 0 120px 34px rgba(255,190,20,.9)}
+#splitLine{position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#0b1220;box-shadow:0 0 0 1px rgba(255,255,255,.18);pointer-events:none;z-index:5}
+.splitTag{position:fixed;top:calc(64px + var(--st));padding:3px 10px;border-radius:6px;color:#fff;font:800 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.08em;pointer-events:none;z-index:6;box-shadow:0 2px 6px #0007}
+#splitTag1{left:calc(25% - 40px)}#splitTag2{left:calc(75% - 40px)}
 #lowWarn{position:fixed;inset:0;pointer-events:none!important;opacity:0;box-shadow:inset 0 0 70px 14px rgba(255,214,30,.45);transition:opacity .6s}
 #lowWarn.on{animation:lowp 2.6s ease-in-out infinite}#lowWarn.crit{animation:lowp 1.2s ease-in-out infinite;box-shadow:inset 0 0 120px 34px rgba(255,190,20,.9)}
 @keyframes lowp{0%,100%{opacity:0}50%{opacity:1}}
@@ -247,6 +254,7 @@ input[type=range]{accent-color:var(--blue)}
       </div>
     </div>
     <div class="btnrow"><button class="bigbtn blue" id="soloBtn">SOLO</button><button class="bigbtn yellow" id="joinBtn">JOIN NEXT MATCH</button></div>
+    <button class="bigbtn" id="splitBtn" style="width:100%;margin-top:10px;background:linear-gradient(90deg,#c8692c 0 50%,#3f7fd1 50%);color:#fff">2 PLAYERS · SPLIT SCREEN (NO WI-FI)</button>
     <div class="btnrow3" style="grid-template-columns:1.2fr 1fr 1fr"><button class="bigbtn dark" id="loadBtn" style="border-color:#2f5b86">📂 LOAD GAME</button><button class="bigbtn dark" disabled>CREATE LOBBY</button><button class="bigbtn dark" disabled>JOIN LOBBY</button></div>
     <p class="offnote">Lobbies with friends need internet, so they're switched off here. Every match is against computer nations, tribes and players.</p>
   </main>
@@ -257,7 +265,7 @@ input[type=range]{accent-color:var(--blue)}
     <h4>Borderfall 2.2 — sound</h4>
     <ul><li>Sound effects: nuke booms, missile launches, MIRV splits, SAM shoot-downs, warship cannons, attack drums, boat splashes, building thunks and upgrade chimes, coins, alliance dings, betrayal stings, alarms, countdown, victory and defeat tunes.</li><li>Far-away sounds are quieter. Sound on/off and volume in Settings.</li><li>Hold Space (or tap the grid button) for strategy view: borders only, an A1–J20 grid, and a dot for every player.</li><li>Troops don't regrow while you have an attack or boat out, and regrowth is much slower overall.</li></ul>
     <h4>Borderfall 2.1 — iPad &amp; tweaks</h4>
-    <ul><li>Works on iPad: tap, drag, pinch to zoom, press and hold for actions. Add to Home Screen for full-screen offline play.</li><li>Boats, trade ships and warships sail slower.</li><li>Factory and city prices top out at 250K.</li><li>Big attacks no longer leave thin white lines of enemy land behind.</li><li>No low-troops yellow glow during the first 5 minutes.</li><li>New Pangaea map (the real one) with rivers and little islands. The old one is now called Supercontinent.</li><li>New action wheel, and the shield range is a flat pixel circle.</li><li>Hand-inked building icons and boats, clearer SAM icon.</li><li>Troops refill faster. Speed button now goes 1×, 1.5×, 2×. Attack slider has marks at 25/50/75/100%.</li><li>Sound effects are higher pitched and brighter.</li><li>Attacks push much faster when your army is bigger than the defender's.</li><li>Defense posts now darken the area they protect and use a shield icon.</li><li>iPad: tap once for the action wheel. When building, tap to preview (with range), tap again to place.</li><li>Night mode: press N or the moon button. Dark map, bright colored borders, glowing buildings.</li><li>Hover a ship to see its route: yellow dashes, red where it passes near enemy land. Trade money pops up as big gold text.</li><li>MIRV: aim at a player (their whole land lights up), it flies as one missile and splits mid-air into 40 warheads scattered across their territory. SAMs can only pick off some.</li><li>Low troops warning: a slow yellow glow around the screen at half troops or less, faster when you're under 20%.</li></ul>
+    <ul><li>Works on iPad: tap, drag, pinch to zoom, press and hold for actions. Add to Home Screen for full-screen offline play.</li><li>Boats, trade ships and warships sail slower.</li><li>Factory and city prices top out at 250K.</li><li>2-player split screen: each player gets half the screen. Works with no Wi-Fi.</li><li>Big attacks no longer leave thin white lines of enemy land behind.</li><li>No low-troops yellow glow during the first 5 minutes.</li><li>New Pangaea map (the real one) with rivers and little islands. The old one is now called Supercontinent.</li><li>New action wheel, and the shield range is a flat pixel circle.</li><li>Hand-inked building icons and boats, clearer SAM icon.</li><li>Troops refill faster. Speed button now goes 1×, 1.5×, 2×. Attack slider has marks at 25/50/75/100%.</li><li>Sound effects are higher pitched and brighter.</li><li>Attacks push much faster when your army is bigger than the defender's.</li><li>Defense posts now darken the area they protect and use a shield icon.</li><li>iPad: tap once for the action wheel. When building, tap to preview (with range), tap again to place.</li><li>Night mode: press N or the moon button. Dark map, bright colored borders, glowing buildings.</li><li>Hover a ship to see its route: yellow dashes, red where it passes near enemy land. Trade money pops up as big gold text.</li><li>MIRV: aim at a player (their whole land lights up), it flies as one missile and splits mid-air into 40 warheads scattered across their territory. SAMs can only pick off some.</li><li>Low troops warning: a slow yellow glow around the screen at half troops or less, faster when you're under 20%.</li></ul>
     <h4>Borderfall 2.0 — save files</h4>
     <ul><li>Save your game with the 💾 button and load it from LOAD GAME on the home screen. Saves stay on this computer and need no internet.</li><li>Autosave every minute and whenever you leave a game.</li><li>Export a save as a file to back it up or move it to another computer, and Import it there.</li></ul>
     <h4>Borderfall 1.9 — new models</h4>
@@ -377,7 +385,7 @@ input[type=range]{accent-color:var(--blue)}
 'use strict';
 const W=960,H=540,N=W*H,SC=9,LS=3;
 const TC=[0,1,1.5,2.2],TN=['Water','Plains','Highlands','Mountains'];
-const $=id=>document.getElementById(id);
+let CTX='';const $=id=>(CTX&&document.getElementById(id+CTX))||document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bf_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bf_'+k,JSON.stringify(v))}catch(e){}}};
 const settings=Object.assign({sfx:true,volume:.6,name:'',flag:0,fx:true,skin:'solid',emojis:true,ratio:20,labelSize:1,showTroops:true,lbOpen:true,showIcons:true,night:false},store.get('settings',{}));
 const stats=Object.assign({played:0,wins:0,losses:0,best:0,history:[]},store.get('stats',{}));
@@ -546,6 +554,26 @@ function markHostile(a,b){if(a<0||b<0)return;host[a*NP+b]=host[b*NP+a]=gt;rel[b*
 const typeLabel=p=>p===me?'You':p.type==='bot'?'Tribe':p.type==='nation'?'Nation':'Player';
 function username(){return pick(UN_A)+pick(UN_B)+pick(UN_C)}
 
+/* ---------- split screen: two local players, each with their own half, camera and controls ---------- */
+let SPLIT=false,side=0,RX=0,CWF=1;const SS=[null,null],ptrSide=new Map();
+function ctxSave(){return{me,buildMode,hover,focusP,drag,pinch,lp,touches,vz:view.z,vox:view.ox,voy:view.oy}}
+function ctxLoad(o){me=o.me;buildMode=o.buildMode;hover=o.hover;focusP=o.focusP;drag=o.drag;pinch=o.pinch;lp=o.lp;touches=o.touches;view.z=o.vz;view.ox=o.vox;view.oy=o.voy}
+function use(k){if(!SPLIT||k===side||!SS[k])return;SS[side]=ctxSave();side=k;ctxLoad(SS[k]);CTX=k?'2':''}
+function setupSplit(p2){
+  for(const id of['bottom2','lowWarn2','splitLine','splitTag1','splitTag2']){const e=document.getElementById(id);if(e)e.remove()}
+  const b=document.getElementById('bottom').cloneNode(true);b.id='bottom2';b.querySelectorAll('[id]').forEach(e=>e.id+='2');document.getElementById('bottom').after(b);
+  if(!setupSplit.css){setupSplit.css=1;const ids=['bottom',...[...document.getElementById('bottom').querySelectorAll('[id]')].map(e=>e.id)],re=new RegExp('#('+ids.join('|')+')(?![\\w-])','g');
+    const walk=sh=>{let rules;try{rules=sh.cssRules}catch(e){return}for(let i=rules.length-1;i>=0;i--){const r=rules[i];if(r.cssRules&&!r.selectorText){walk(r);continue}
+      if(r.selectorText&&!/body\.split/.test(r.selectorText)&&re.test(r.selectorText)){re.lastIndex=0;const sel=r.selectorText.replace(re,'#$12');try{sh.insertRule(sel+'{'+r.style.cssText+'}',i+1)}catch(e){}}re.lastIndex=0}};
+    for(const sh of document.styleSheets)walk(sh)}
+  $('lb').hidden=true;
+  const w=document.createElement('div');w.id='lowWarn2';document.getElementById('lowWarn').after(w);
+  const ln=document.createElement('div');ln.id='splitLine';document.getElementById('hud').append(ln);
+  for(const [k,c] of[[1,'#c8692c'],[2,'#3f7fd1']]){const t=document.createElement('div');t.id='splitTag'+k;t.className='splitTag';t.textContent='PLAYER '+k;t.style.background=c;document.getElementById('hud').append(t)}
+  side=0;CTX='';SS[0]=null;SS[1]={me:p2,buildMode:null,hover:-1,focusP:-1,drag:null,pinch:null,lp:null,touches:new Map(),vz:1,vox:0,voy:0}}
+function leaveSplit(){if(!SPLIT)return;use(0);SPLIT=false;side=0;CTX='';document.body.classList.remove('split');for(const id of['bottom2','lowWarn2','splitLine','splitTag1','splitTag2']){const e=document.getElementById(id);if(e)e.remove()}fit()}
+document.addEventListener('pointerdown',e=>{if(!SPLIT||phase==='menu')return;use(e.clientX<innerWidth/2?0:1);ptrSide.set(e.pointerId,side)},true);
+document.addEventListener('pointerup',e=>{setTimeout(()=>ptrSide.delete(e.pointerId),0)},true);
 function newGame(c,M){
   cfg=Object.assign({off:{}},c);applyMap(M||makeMap(c.map,(Math.random()*2**31)|0));
   P=[];structs=[];sAt=new Map();ships=[];missiles=[];trains=[];attacks=[];fx=[];later=[];gt=0;bestLand=0;paused=false;speed=1;buildMode=null;focusP=-1;
@@ -554,7 +582,9 @@ function newGame(c,M){
     if(type==='human')return'#c8692c';let hu;do{hu=(k*137.5+190)%360;k++}while(Math.abs(hu-24)<14);
     return type==='bot'?hsl(hu,14,78):type==='nation'?hsl(hu,32,50):hsl(hu,42,46)};
   const nm=(settings.name||'').trim()||'Anon'+(100+Math.floor(Math.random()*900));
-  me=mkP(0,'human',nm,colFor('human',0),settings.flag,0);P.push(me);
+  me=mkP(0,'human',c.split?'Player 1':nm,colFor('human',0),settings.flag,0);P.push(me);
+  SPLIT=!!c.split;side=0;CTX='';document.body.classList.toggle('split',SPLIT);
+  if(SPLIT){const p2=mkP(1,'human','Player 2',teams?colFor('human',teams>1?1:0):'#3f7fd1',-1,teams>1?1:0);P.push(p2);setupSplit(p2)}
   const D=DIFF[c.diff],used=new Set([nm]),nat=NATIONS.map((x,i)=>i).sort(()=>Math.random()-.5);
   const add=(type,name,flag)=>{const t=teams?P.length%teams:0,p=mkP(P.length,type,name,colFor(type,t),flag,t);p.aggr=D.aggr+Math.random()*.15;if(type==='bot'){p.troops=p.lastT=1500}P.push(p)};
   for(let i=0;i<c.nations;i++){const j=nat[i%nat.length];add('nation',NATIONS[j][0]+(i>=nat.length?' II':''),j)}
@@ -562,13 +592,13 @@ function newGame(c,M){
   for(let i=0;i<c.bots;i++){let u;do{u=pick(TRIBE_A)+' '+pick(TRIBE_B)}while(used.has(u)&&used.size<290);used.add(u);add('bot',u,-1)}
   NP=P.length;S=NP+1;adj=new Uint8Array(NP*S);ally=new Uint8Array(NP*NP);emb=new Uint8Array(NP*NP);rel=new Float32Array(NP*NP);host=new Float32Array(NP*NP).fill(-1e9);
   if(teams)for(const a of P)for(const b of P)if(a.team===b.team)ally[a.id*NP+b.id]=1;
-  for(const p of P)if(p!==me)randomSpawn(p);
-  if(c.randomSpawn)randomSpawn(me);
+  for(const p of P)if(p.type!=='human')randomSpawn(p);
+  if(c.randomSpawn)for(const p of P)if(p.type==='human')randomSpawn(p);
   for(const p of P){p.gold=c.startGold||0;p.troops*=c.troopMul||1;p.lastT=p.troops}
-  recount();labelPass();phase='spawn';spawnEnd=c.randomSpawn?3000:10000;immuneEnd=spawnEnd+(c.immune||0);$('lb').hidden=!settings.lbOpen;
-  view.z=1;fit();$('menu').hidden=true;$('endscr').hidden=true;$('hud').hidden=false;$('feed').innerHTML='';$('emojiPop').hidden=true;
-  $('ratio').value=settings.ratio;$('pauseBtn').classList.remove('on');$('spdBtn').textContent='▶▶';$('spdBtn').classList.remove('on');
-  buildBar();lastAuto=gt;
+  recount();labelPass();phase='spawn';spawnEnd=c.randomSpawn?3000:10000;immuneEnd=spawnEnd+(c.immune||0);$('lb').hidden=SPLIT||!settings.lbOpen;
+  view.z=1;fit();if(SPLIT){SS[1].vz=1;SS[1].vox=view.ox;SS[1].voy=view.oy}$('menu').hidden=true;$('endscr').hidden=true;$('hud').hidden=false;$('feed').innerHTML='';$('emojiPop').hidden=true;
+  $('ratio').value=settings.ratio;if(SPLIT)$('ratio2').value=settings.ratio;$('pauseBtn').classList.remove('on');$('spdBtn').textContent='▶▶';$('spdBtn').classList.remove('on');
+  buildBar();if(SPLIT){use(1);buildBar();use(0)}lastAuto=gt;
 }
 function claim(p,cx,cy){dirtyN++;const R=Math.ceil(Math.sqrt(3*SC));for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){if(x<0||y<0||x>=W||y>=H)continue;const i=y*W+x;if((x-cx)**2+(y-cy)**2<=3*SC&&terr[i]&&own[i]<0)own[i]=p.id}p.sx=cx;p.sy=cy}
 function spawnOK(i){return terr[i]&&own[i]<0&&lsize[lcomp[i]]>=150*SC&&!fall[i]}
@@ -609,7 +639,7 @@ function runAttack(a){const p=P[a.p];if(!p.alive)return false;
   if(!c.length)return back();
   const idx=c.map((_,j)=>j).sort((u,v)=>sc[v]-sc[u]);
   let fxs=0,fys=0,fn=0,fbest=1e18;const took=[];
-  let budget=(1+c.length*.06*LS+Math.sqrt(a.troops)/7)*LS*(p===me?1:p.type==='bot'?.4:DIFF[cfg.diff].push)*(a.t<0?.3:1);
+  let budget=(1+c.length*.06*LS+Math.sqrt(a.troops)/7)*LS*(p.type==='human'?1:p.type==='bot'?.4:DIFF[cfg.diff].push)*(a.t<0?.3:1);
   const d=a.t>=0?P[a.t]:null,dens=d?d.troops/Math.max(1,d.tiles):0,trait=d&&d.traitorUntil>gt?.5:1;
   // bigger army = faster push: 2x the defender's troops pushes ~1.7x faster, 4x pushes ~2.4x (cap 3x)
   if(d){const adv=a.troops/Math.max(1,d.troops);if(adv>1)budget*=Math.min(3,.8+.6*Math.sqrt(adv)*Math.min(1,adv/1.2)+.2*(adv>1.5))}
@@ -706,7 +736,7 @@ function requestAlliance(from,to){if(locked(from.id,to.id)||isAlly(from.id,to.id
   if(to===me){if(me.pend[from.id]&&gt-me.pend[from.id]<20000)return;me.pend[from.id]=gt;
     sfx('ally');const el=feed(`${from.name} wants an alliance.`,'gold',20000),b=document.createElement('div');b.className='btns';
     const y=document.createElement('button');y.textContent='Accept';const n=document.createElement('button');n.textContent='Decline';n.className='no';
-    y.onclick=()=>{if(from.alive&&!isAlly(0,from.id))makeAlly(me,from);el.remove()};n.onclick=()=>{rel[from.id*NP]-=10;el.remove()};b.append(y,n);el.append(b);return}
+    y.onclick=()=>{if(from.alive&&!isAlly(me.id,from.id))makeAlly(me,from);el.remove()};n.onclick=()=>{rel[from.id*NP]-=10;el.remove()};b.append(y,n);el.append(b);return}
   const ok=to.type!=='bot'&&from.traitorUntil<gt&&rel[to.id*NP+from.id]>-30&&!hostile(to.id,from.id)&&Math.random()<.45+(from.troops>to.troops?.3:-.1)+rel[to.id*NP+from.id]/100;
   if(from===me){later.push({at:gt+1500,fn:()=>{if(!to.alive)return;if(ok)makeAlly(me,to);else feed(`${to.name} declined your alliance.`)}});toast('Alliance request sent to '+to.name+'.')}
   else if(ok)makeAlly(from,to)}
@@ -735,7 +765,7 @@ function tick(){
   if(phase==='spawn'){
     banner(cfg.randomSpawn?'Starting…':me.tiles?'Good spot! Starting in '+Math.ceil((spawnEnd-gt)/1000)+'s — tap again to move':'Choose a starting location · '+Math.ceil((spawnEnd-gt)/1000)+'s');
     {const left=Math.ceil((spawnEnd-gt)/1000);if(left<=3&&left>0&&(spawnEnd-gt)%1000===0)sfx('tick')}
-    if(gt>=spawnEnd){sfx('start');if(!me.tiles){randomSpawn(me);recount()}phase='play';centerOn(me.cx/me.tiles,me.cy/me.tiles,2.2*LS);feed(gt<immuneEnd?'The match has begun! Grab land while everyone is protected.':'The match has begun! Attack anyone, anytime.','gold')}return}
+    if(gt>=spawnEnd){sfx('start');for(const h of P)if(h.type==='human'&&!h.tiles){randomSpawn(h);recount()}phase='play';if(SPLIT){const s0=side;for(const k of[0,1]){use(k);centerOn(me.cx/me.tiles,me.cy/me.tiles,2.2*LS)}use(s0)}else centerOn(me.cx/me.tiles,me.cy/me.tiles,2.2*LS);feed(gt<immuneEnd?'The match has begun! Grab land while everyone is protected.':'The match has begun! Attack anyone, anytime.','gold')}return}
   banner(gt<immuneEnd?'Spawn immunity · '+Math.ceil((immuneEnd-gt)/1000)+'s':'');
   if(cfg.infGold)me.gold=Math.max(me.gold,9e8);
   for(const p of P){if(!p.alive||p.tiles>=1.5*SC)continue;p.alive=false;
@@ -776,7 +806,7 @@ function tick(){
   for(const m of missiles)if(!m.done&&!m.bus&&gt>=m.t1){impact(m);m.done=true}missiles=missiles.filter(m=>!m.done);
   for(const t of trains)if(gt>=t.t1){t.done=true;const p=P[t.o];if(p&&p.alive){p.gold+=t.pay*(t.ally?1.5:1);if(t.ally&&P[t.ally-1].alive)P[t.ally-1].gold+=t.pay*.5}}trains=trains.filter(t=>!t.done);
   fx=fx.filter(f=>gt<f.t0+f.dur);
-  for(const p of P)if(p.alive&&p!==me)think(p);
+  for(const p of P)if(p.alive&&p.type!=='human')think(p);
   if(gt%400===0)labelPass();
   if(gt-lastAuto>=60000){lastAuto=gt;autosave()}
   const lp=me.tiles/landTotal*100;if(lp>bestLand)bestLand=lp;
@@ -862,12 +892,17 @@ function aiDiplo(p,D){
     if(o.troops<p.troops*.25&&isAdj(p.id,o.id)){breakAlliance(p,o);sendAttack(p,o.id,.5);break}}}
   if(settings.emojis&&Math.random()<.01&&hostile(p.id,0)&&me.alive)sendEmoji(p,me,pick(['😡','😂','💀','🔥']))}
 
-function checkWin(){if(!me.alive)return end(false,'You were wiped off the map.');
+function checkWin(){if(SPLIT){const hs=P.filter(p=>p.type==='human'),pct=(cfg.winPct||(cfg.teams?70:WINPCT[cfg.map]))/100;
+    const dead=hs.find(p=>!p.alive),top=P.find(p=>p.alive&&p.tiles>=landTotal*pct);
+    if(hs.every(p=>!p.alive))return endSplit(null,'Both players were wiped out.');if(dead)return endSplit(hs.find(p=>p.alive),`${dead.name} was wiped off the map.`);
+    if(top)return endSplit(top.type==='human'?top:null,`${top.name} controls ${Math.round(pct*100)}% of the land.`);return}
+  if(!me.alive)return end(false,'You were wiped off the map.');
   const pct=(cfg.winPct||(cfg.teams?70:WINPCT[cfg.map]))/100;
   if(cfg.teams){const tl={},alive=new Set();for(const p of P)if(p.alive){tl[p.team]=(tl[p.team]||0)+p.tiles;alive.add(p.team)}
     for(const t in tl)if(tl[t]>=landTotal*pct||alive.size===1)return end(+t===me.team,+t===me.team?'Your team took over the map!':'Team '+(+t+1)+' took over the map.')}
   else{const top=P.find(p=>p.alive&&p.tiles>=landTotal*pct);if(top)return end(top===me,top===me?`You control ${Math.round(pct*100)}% of the land!`:`${top.name} controls ${Math.round(pct*100)}% of the land.`);
     if(P.every(p=>p===me||!p.alive))end(true,'You are the last one standing!')}}
+function endSplit(w,msg){end(!!w,msg);$('endT').textContent=w?w.name.toUpperCase()+' WINS':'NOBODY WINS';$('endT').style.color=w?w.hex||'var(--yellow)':'var(--red)'}
 function end(win,msg){phase='over';sfx(win?'win':'lose');$('endT').textContent=win?'VICTORY':'DEFEAT';$('endT').style.color=win?'var(--yellow)':'var(--red)';const secs=Math.round(gt/1000);
   $('endP').textContent=msg+` Time: ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}.`;$('endscr').hidden=false;closeRadial();
   stats.played++;win?stats.wins++:stats.losses++;stats.best=Math.max(stats.best,bestLand);
@@ -898,7 +933,7 @@ function restore(d){
   paused=false;speed=1;buildMode=null;focusP=-1;lastAuto=gt;
   recount();labelPass();$('lb').hidden=!settings.lbOpen;
   view.z=1;fit();$('menu').hidden=true;$('endscr').hidden=true;$('hud').hidden=false;$('feed').innerHTML='';$('emojiPop').hidden=true;$('saveModal').hidden=true;
-  $('ratio').value=settings.ratio;$('pauseBtn').classList.remove('on');$('pauseBtn').textContent='❚❚';$('spdBtn').textContent='▶▶';$('spdBtn').classList.remove('on');
+  $('ratio').value=settings.ratio;if(SPLIT)$('ratio2').value=settings.ratio;$('pauseBtn').classList.remove('on');$('pauseBtn').textContent='❚❚';$('spdBtn').textContent='▶▶';$('spdBtn').classList.remove('on');
   buildBar();if(me.tiles)centerOn(me.lx!=null?me.lx:me.cx/me.tiles,me.ly!=null?me.ly:me.cy/me.tiles,2.2*LS);
   feed('Game loaded: '+d.name,'gold')}
 const saveIndex=()=>store.get('saves',[]);
@@ -986,10 +1021,10 @@ function buildBar(){const b=$('bar');b.innerHTML='';BAR.forEach((k,n)=>{const s=
 function selectBuild(k){if(phase!=='play')return;if(!unitOn(k))return toast(SN[k]+' is turned off in this game.');buildMode=buildMode===k?null:k;
   if(buildMode)toast(k==='mirv'?'Pick a player to hit with your MIRV.':k in NUKE?'Pick a target for your '+SN[k]+'.':k==='warship'?'Pick a spot on the water by your coast.':'Pick a spot on your land for a '+SN[k]+'.');}
 function setPinfo(p){if(!p)return;const self=p===me;
-  $('piGold').innerHTML=IC.gold+' '+fmt(p.gold);$('piName').textContent=p.name;$('piType').textContent=typeLabel(p)+(p!==me&&isAlly(0,p.id)?(locked(0,p.id)?' · Teammate':' · Allied'):'')+(p.traitorUntil>gt?' · Traitor':'')+(p.alive?'':' · Eliminated');
+  $('piGold').innerHTML=IC.gold+' '+fmt(p.gold);$('piName').textContent=p.name;$('piType').textContent=typeLabel(p)+(p!==me&&isAlly(me.id,p.id)?(locked(me.id,p.id)?' · Teammate':' · Allied'):'')+(p.traitorUntil>gt?' · Traitor':'')+(p.alive?'':' · Eliminated');
   const parts=[`<span class="pill troop">${IC.troop} ${fmt(p.troops)}</span>`];for(const k of ['city','factory','port','defense','sam','silo'])parts.push(`<span class="pill g">${IC[k]} ${p.st[k].length}</span>`);parts.push(`<span class="pill g">${IC.warship} ${p.wars||0}</span>`);
   $('piRow2').innerHTML=parts.join('');
-  $('piEmoji').disabled=self||!settings.emojis||!p.alive;$('piAlly').disabled=self||p.type==='bot'||locked(0,p.id)||!p.alive;$('piAlly').title=isAlly(0,p.id)?'Break alliance':'Ask for alliance';$('piAlly').textContent=isAlly(0,p.id)&&!self?'💔':'🤝'}
+  $('piEmoji').disabled=self||!settings.emojis||!p.alive;$('piAlly').disabled=self||p.type==='bot'||locked(me.id,p.id)||!p.alive;$('piAlly').title=isAlly(me.id,p.id)?'Break alliance':'Ask for alliance';$('piAlly').textContent=isAlly(me.id,p.id)&&!self?'💔':'🤝'}
 function ui(){if(!me)return;{const r=me.alive&&phase==='play'&&gt-spawnEnd>=300000?me.troops/maxPop(me):1,w=$('lowWarn');w.classList.toggle('on',r<=.5&&r>.2);const wasCrit=w.classList.contains('crit');w.classList.toggle('crit',r<=.2);if(r<=.2&&!wasCrit)sfx('warn')}
   const m=maxPop(me);$('popTxt').textContent=fmt(me.troops)+' / '+fmt(m);$('popFill').style.width=Math.min(100,me.troops/m*100)+'%';$('popb').classList.toggle('down',me.trend+me.growth<0);
   $('rate').textContent=(me.growth>=0?'+':'−')+fmt(Math.abs(me.growth*10))+'/s';$('goldb').innerHTML=IC.gold+' '+fmt(me.gold);
@@ -998,10 +1033,10 @@ function ui(){if(!me)return;{const r=me.alive&&phase==='play'&&gt-spawnEnd>=3000
   for(const sl of $('bar').children){const k=sl.dataset.k,on=unitOn(k),c=costOf(me,k),cnt=k in NUKE?'':k==='warship'?(me.wars||0):lvSum(me,k);
     sl.children[2].textContent=cnt;sl.lastChild.textContent=fmt(c);sl.classList.toggle('dis',!on);sl.classList.toggle('ok',on&&me.gold>=c);sl.classList.toggle('on',buildMode===k)}
   const ch=$('chips');ch.innerHTML='';
-  for(const a of attacks){if(a.p!==0)continue;const d=document.createElement('div');d.className='chip'+(a.retreatAt?' ret':'');d.innerHTML=IC.troop+'<span></span>';
+  for(const a of attacks){if(a.p!==me.id)continue;const d=document.createElement('div');d.className='chip'+(a.retreatAt?' ret':'');d.innerHTML=IC.troop+'<span></span>';
     d.querySelector('span').textContent=(a.retreatAt?'Retreating · ':'')+fmt(a.troops)+' '+(a.t<0?'Wilderness':P[a.t].name);
     if(!a.retreatAt){const b=document.createElement('button');b.textContent='✕';b.title='Retreat';b.onclick=()=>{a.retreatAt=gt+1500};d.append(b)}ch.append(d)}
-  for(const b of ships){if(b.k!=='transport'||b.o!==0)continue;const d=document.createElement('div');d.className='chip';d.textContent='⛵ '+fmt(b.troops)+' boat';ch.append(d)}
+  for(const b of ships){if(b.k!=='transport'||b.o!==me.id)continue;const d=document.createElement('div');d.className='chip';d.textContent='⛵ '+fmt(b.troops)+' boat';ch.append(d)}
   const alive=P.filter(p=>p.alive).sort((a,b)=>b.tiles-a.tiles),list=alive.slice(0,5);if(me.alive&&!list.includes(me))list.push(me);
   const tb=$('lb').tBodies[0];tb.innerHTML='';
   for(const p of list){const r=tb.insertRow();if(p===me)r.className='me';const v=[alive.indexOf(p)+1,p.name,(p.tiles/landTotal*100).toFixed(1)+'%',fmt(p.gold),fmt(p.troops)];
@@ -1019,7 +1054,7 @@ let radialT=0;function openRadial(i,px,py){closeRadial();radialT=performance.now
     if(unitOn('warship')&&warSpot(me,i)>=0)items.push({ic:'warship',l:'Warship',c:fmt(warCost(me)),dis:me.gold<warCost(me),go:()=>buildWarship(me,i)})}
   else{items.push({ic:'sword',l:'Attack',go:()=>leftClick(i,true)});items.push({ic:'boat',l:'Boat',col:'#4f8fd6',go:()=>{const e=sendBoat(me,i,ratio());if(!e)sfx('boat');toast(e||'Transport boat launched.')}});
     if(o>=0){const p=P[o];
-      if(!locked(0,o)&&p.type!=='bot'&&!cfg.noAlly)items.push(isAlly(0,o)?{ic:'breakally',l:'Break',col:'#c0392b',warn:true,go:()=>breakAlliance(me,p)}:{ic:'ally',l:'Ally',col:'#6fcf7c',go:()=>requestAlliance(me,p)});
+      if(!locked(me.id,o)&&p.type!=='bot'&&!cfg.noAlly)items.push(isAlly(me.id,o)?{ic:'breakally',l:'Break',col:'#c0392b',warn:true,go:()=>breakAlliance(me,p)}:{ic:'ally',l:'Ally',col:'#6fcf7c',go:()=>requestAlliance(me,p)});
       items.push({ic:'troop',l:'Give troops',go:()=>donate(me,p,'troops')},{ic:'gold',l:'Give gold',go:()=>donate(me,p,'gold')});
       items.push({ic:emb[o]?'unblock':'embargo',l:emb[o]?'Unblock':'Embargo',col:'#7b8494',go:()=>{emb[o]=emb[o]?0:1;toast(emb[o]?'Trade with '+p.name+' stopped.':'Trade with '+p.name+' resumed.')}});
       if(settings.emojis)items.push({ic:'smile',l:'Emoji',col:'#e0b13a',go:()=>openEmoji(o)})}
@@ -1044,8 +1079,8 @@ let radialT=0;function openRadial(i,px,py){closeRadial();radialT=performance.now
 function openEmoji(o){const e=$('emojiPop');e.innerHTML='';for(const em of EMOJI){const b=document.createElement('button');b.textContent=em;b.onclick=()=>{sendEmoji(me,P[o],em);toast('Sent '+em+' to '+P[o].name);e.hidden=true};e.append(b)}e.hidden=false}
 
 function leftClick(i,force){if(i<0)return;
-  if(phase==='spawn'){if(cfg.randomSpawn)return;if(!spawnOK(i)&&own[i]!==0)return toast(terr[i]?'That spot is taken or too small.':'Pick a spot on land.');
-    for(let k=0;k<N;k++)if(own[k]===0)own[k]=-1;claim(me,i%W,(i/W)|0);recount();sfx('place');return}
+  if(phase==='spawn'){if(cfg.randomSpawn)return;if(!spawnOK(i)&&own[i]!==me.id)return toast(terr[i]?'That spot is taken or too small.':'Pick a spot on land.');
+    for(let k=0;k<N;k++)if(own[k]===me.id)own[k]=-1;claim(me,i%W,(i/W)|0);recount();sfx('place');return}
   if(phase!=='play')return;
   if(buildMode&&!force){const k=buildMode;
     if(k in NUKE){const e=launchNuke(me,k,i);if(e)return toast(e);buildMode=null;return}
@@ -1053,14 +1088,14 @@ function leftClick(i,force){if(i<0)return;
     if(k==='port'){const c=shoreFor(me,i);if(c<0)return;if(build(me,k,c))buildMode=null;return}
     if(own[i]!==me.id)return toast('Build on your own land.');let at=snapStruct(i,me.id);if(sAt.get(at)&&sAt.get(at).type!==k&&!sAt.has(i))at=i;if(build(me,k,at))buildMode=null;return}
   if(!terr[i])return;const o=own[i];if(o===me.id)return;if(o>=0)focusP=o;
-  if(o>=0&&isAlly(0,o))return toast(locked(0,o)?P[o].name+' is your teammate.':'You are allied with '+P[o].name+'. Break the alliance first.');
-  const e=sendAttack(me,o,ratio());if(!e)sfx('attack');if(!e){const at=attacks.find(a=>a.p===0&&a.t===o&&!a.retreatAt);if(at)at.aim=i}
+  if(o>=0&&isAlly(me.id,o))return toast(locked(me.id,o)?P[o].name+' is your teammate.':'You are allied with '+P[o].name+'. Break the alliance first.');
+  const e=sendAttack(me,o,ratio());if(!e)sfx('attack');if(!e){const at=attacks.find(a=>a.p===me.id&&a.t===o&&!a.retreatAt);if(at)at.aim=i}
   if(e==='immune')return toast('Players are protected during spawn immunity.');
   if(e==='notroops')return toast('Not enough troops.');
   if(e==='noborder'){const b=sendBoat(me,i,ratio());if(!b)sfx('boat');toast(b||'Not on your border — transport boat launched.')}}
 
 /* ---------- rendering ---------- */
-function fit(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cw=r.width||1;ch=r.height||1;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);fitS=Math.min(cw/W,ch/H);clampView()}
+function fit(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cw=r.width||1;CWF=cw;if(SPLIT)cw=cw/2;ch=r.height||1;cv.width=Math.round(CWF*dpr);cv.height=Math.round(ch*dpr);fitS=Math.min(cw/W,ch/H);clampView()}
 function clampView(){const s=fitS*view.z,mw=W*s,mh=H*s;view.ox=clamp(view.ox,cw*.25-mw,cw*.75);view.oy=clamp(view.oy,ch*.25-mh,ch*.75)}
 function centerOn(x,y,z){view.z=z;const s=fitS*z;view.ox=cw/2-(x+.5)*s;view.oy=ch/2-(y+.5)*s;clampView()}
 function tileAt(px,py){const s=fitS*view.z,x=Math.floor((px-view.ox)/s),y=Math.floor((py-view.oy)/s);return x<0||y<0||x>=W||y>=H?-1:y*W+x}
@@ -1239,7 +1274,7 @@ function drawStrategic(s,X,Y){const C=20,R=10,cw2=W*s/C,ch2=H*s/R;
   ctx.textBaseline='alphabetic';
   const dr=clamp(s*2.2,5,11);
   for(const p of P){if(!p.alive||!p.tiles||p.li==null||p.li<0)continue;const x=X(p.lx+.5),y=Y(p.ly+.5);
-    const col=p===me?'#5dff6a':isAlly(0,p.id)?'#4aa3ff':p.type==='bot'?'#c9ccd3':'#ff3b30';
+    const col=p===me?'#5dff6a':isAlly(me.id,p.id)?'#4aa3ff':p.type==='bot'?'#c9ccd3':'#ff3b30';
     if(p===me){const r=dr*2.1;ctx.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();ctx.fillStyle='#5fe04a';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#2f8f22';ctx.stroke();
       const u=r*.55;ctx.beginPath();ctx.moveTo(x,y-u);ctx.lineTo(x+u*.8,y-u*.65);ctx.lineTo(x+u*.8,y+u*.05);ctx.quadraticCurveTo(x+u*.7,y+u*.75,x,y+u);ctx.quadraticCurveTo(x-u*.7,y+u*.75,x-u*.8,y+u*.05);ctx.lineTo(x-u*.8,y-u*.65);ctx.closePath();ctx.lineWidth=2;ctx.strokeStyle='#123d0d';ctx.stroke();continue}
     ctx.beginPath();ctx.arc(x,y,dr,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.stroke();
@@ -1266,7 +1301,7 @@ function render(now){
     if(o===hl&&o>=0){d[k]=d[k]*.45+255*.55;d[k+1]=d[k+1]*.45+50*.55;d[k+2]=d[k+2]*.45+60*.55}
     d[k+3]=255}
   octx.putImageData(img,0,0);}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060c';ctx.fillRect(0,0,cw,ch);
+  ctx.setTransform(dpr,0,0,dpr,RX*dpr,0);ctx.fillStyle='#04060c';ctx.fillRect(0,0,cw,ch);
   if(!STARS.length)for(let k=0;k<220;k++)STARS.push([Math.random(),Math.random(),Math.random()*1.3+.3,Math.random()*.6+.2]);
   for(const st of STARS){ctx.globalAlpha=st[3];ctx.fillStyle='#cfe3ff';ctx.fillRect(st[0]*cw,st[1]*ch,st[2],st[2])}ctx.globalAlpha=1;
   if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.9;if(shake<.3)shake=0}
@@ -1339,9 +1374,9 @@ function render(now){
     if(p.traitorUntil>gt){ctx.font=`800 ${Math.max(9,fs*.38)}px sans-serif`;ctx.fillStyle='#ff4757';ctx.fillText('TRAITOR',x,y-fs*(p===leader?1.6:1))}
     if(settings.emojis&&p.emoji&&p.emojiUntil>gt){ctx.font=`${Math.max(18,fs*.9)}px sans-serif`;ctx.fillText(p.emoji,x+w/2+fs*.5,y-fs*.3)}}
   if(me&&phase==='play'){const afs=clamp(s*1.6,12,22);ctx.textAlign='center';ctx.lineJoin='round';
-    for(const a of attacks){if(a.fx==null||a.retreatAt||(a.p!==0&&a.t!==0))continue;const x=X(a.fx+.5),y=Y(a.fy+.5);
+    for(const a of attacks){if(a.fx==null||a.retreatAt||(a.p!==me.id&&a.t!==me.id))continue;const x=X(a.fx+.5),y=Y(a.fy+.5);
       if(x<-50||y<-50||x>cw+50||y>ch+50)continue;
-      const mine=a.p===0,top=mine?'#3fa7ff':'#ff4757',bot=mine?'#ff4757':'#3fa7ff',other=mine?(a.t>=0?P[a.t]:null):me;
+      const mine=a.p===me.id,top=mine?'#3fa7ff':'#ff4757',bot=mine?'#ff4757':'#3fa7ff',other=mine?(a.t>=0?P[a.t]:null):me;
       ctx.font=`900 ${afs}px "Segoe UI",Arial,sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='rgba(5,10,20,.85)';
       ctx.strokeText(fmt(a.troops),x,y);ctx.fillStyle=top;ctx.fillText(fmt(a.troops),x,y);
       if(other){const t='−'+fmt(other.troops);ctx.font=`800 ${afs*.85}px "Segoe UI",Arial,sans-serif`;ctx.strokeText(fmt(other.troops),x+afs*.9,y+afs*1.05);ctx.fillStyle=bot;ctx.fillText(fmt(other.troops),x+afs*.9,y+afs*1.05)}}}
@@ -1349,10 +1384,10 @@ function render(now){
 
 /* ---------- input ---------- */
 let hover=-1,drag=null,lp=null;
-const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left-(SPLIT&&side?cw:0),e.clientY-r.top]};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-const touches=new Map();let pinch=null;
-function pinchState(){const p=[...touches.values()];const r=cv.getBoundingClientRect();return{d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1,mx:(p[0].x+p[1].x)/2-r.left,my:(p[0].y+p[1].y)/2-r.top}}
+let touches=new Map();let pinch=null;
+function pinchState(){const p=[...touches.values()];const r=cv.getBoundingClientRect();return{d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1,mx:(p[0].x+p[1].x)/2-r.left-(SPLIT&&side?cw:0),my:(p[0].y+p[1].y)/2-r.top}}
 cv.addEventListener('pointerdown',e=>{$('emojiPop').hidden=true;
   if(e.pointerType==='touch'){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){};
     if(touches.size>=2){clearTimeout(lp);if(drag)drag.moved=true;const st=pinchState();pinch={d0:st.d,mx0:st.mx,my0:st.my,z0:view.z,ox0:view.ox,oy0:view.oy};return}}
@@ -1360,7 +1395,7 @@ cv.addEventListener('pointerdown',e=>{$('emojiPop').hidden=true;
   if(radialOpen){closeRadial();return}
   drag={x:e.clientX,y:e.clientY,ox:view.ox,oy:view.oy,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){};
   if(e.pointerType==='touch'){const cx=e.clientX,cy=e.clientY,ti=tileAt(...loc(e));lp=setTimeout(()=>{if(drag&&!drag.moved&&!pinch){drag.moved=true;openRadial(ti,cx,cy)}},450)}});
-cv.addEventListener('pointermove',e=>{
+cv.addEventListener('pointermove',e=>{if(SPLIT)use(ptrSide.has(e.pointerId)?ptrSide.get(e.pointerId):e.clientX<innerWidth/2?0:1);
   if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.get(e.pointerId).x=e.clientX;touches.get(e.pointerId).y=e.clientY;
     if(pinch&&touches.size>=2){const st=pinchState(),z1=clamp(pinch.z0*st.d/pinch.d0,.3,28);
       view.z=z1;view.ox=st.mx-(pinch.mx0-pinch.ox0)*z1/pinch.z0;view.oy=st.my-(pinch.my0-pinch.oy0)*z1/pinch.z0;clampView();return}}
@@ -1368,7 +1403,7 @@ cv.addEventListener('pointermove',e=>{
   if(drag&&!pinch){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>(e.pointerType==='touch'?10:6)){drag.moved=true;clearTimeout(lp)}if(drag.moved&&!radialOpen){view.ox=drag.ox+dx;view.oy=drag.oy+dy;clampView()}}});
 function touchEnd(e){if(e.pointerType!=='touch')return false;touches.delete(e.pointerId);
   if(pinch){if(touches.size<2){pinch=null;const p=[...touches.values()][0];drag=p?{x:p.x,y:p.y,ox:view.ox,oy:view.oy,moved:true}:null}return true}return false}
-cv.addEventListener('pointerup',e=>{clearTimeout(lp);if(touchEnd(e))return;
+cv.addEventListener('pointerup',e=>{if(SPLIT&&ptrSide.has(e.pointerId))use(ptrSide.get(e.pointerId));clearTimeout(lp);if(touchEnd(e))return;
   if(drag&&!drag.moved&&e.button===0){const t=tileAt(...loc(e));
     if(e.pointerType==='touch'&&buildMode&&phase==='play'&&t>=0){const near=hover>=0&&Math.hypot(tx(t)-tx(hover),ty(t)-ty(hover))<=2.5*LS;
       if(!near){hover=t;if(own[t]>=0)focusP=own[t];toast('Tap the same spot again to place it.');drag=null;return}
@@ -1376,26 +1411,26 @@ cv.addEventListener('pointerup',e=>{clearTimeout(lp);if(touchEnd(e))return;
     if(e.pointerType==='touch'&&t>=0&&own[t]>=0)focusP=own[t];
     if(e.pointerType==='touch'&&phase==='play'&&!buildMode&&t>=0&&terr[t]){openRadial(t,e.clientX,e.clientY);drag=null;return}
     leftClick(t)}drag=null});
-cv.addEventListener('pointercancel',e=>{clearTimeout(lp);touchEnd(e);drag=null});
+cv.addEventListener('pointercancel',e=>{if(SPLIT&&ptrSide.has(e.pointerId))use(ptrSide.get(e.pointerId));clearTimeout(lp);touchEnd(e);drag=null});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hover=-1});
-cv.addEventListener('wheel',e=>{e.preventDefault();closeRadial();const[mx,my]=loc(e),z0=view.z,z1=clamp(z0*(e.deltaY<0?1.15:1/1.15),.3,28);
+cv.addEventListener('wheel',e=>{e.preventDefault();if(SPLIT)use(e.clientX<innerWidth/2?0:1);closeRadial();const[mx,my]=loc(e),z0=view.z,z1=clamp(z0*(e.deltaY<0?1.15:1/1.15),.3,28);
   view.ox=mx-(mx-view.ox)*z1/z0;view.oy=my-(my-view.oy)*z1/z0;view.z=z1;clampView()},{passive:false});
 const keys={};let lastCam=0;
-function keyCam(now){const dt=lastCam?Math.min(50,now-lastCam):16;lastCam=now;if(phase==='menu')return;
-  let dx=0,dy=0;if(keys.w||keys.arrowup)dy+=1;if(keys.s||keys.arrowdown)dy-=1;if(keys.a||keys.arrowleft)dx+=1;if(keys.d||keys.arrowright)dx-=1;
+function keyCam(now,pl){const dt=lastCam?Math.min(50,now-lastCam):16;if(pl!==0)lastCam=now;if(phase==='menu')return;
+  const P1=pl!==1,P2=pl!==0;let dx=0,dy=0;if(P1&&keys.w||P2&&keys.arrowup)dy+=1;if(P1&&keys.s||P2&&keys.arrowdown)dy-=1;if(P1&&keys.a||P2&&keys.arrowleft)dx+=1;if(P1&&keys.d||P2&&keys.arrowright)dx-=1;
   const sp=.7*dt;if(dx||dy){view.ox+=dx*sp;view.oy+=dy*sp;clampView()}
-  const zq=(keys.e?1:0)-(keys.q?1:0);if(zq){const z0=view.z,z1=clamp(z0*Math.pow(1.0017,zq*dt),.3,28),mx=cw/2,my=ch/2;view.ox=mx-(mx-view.ox)*z1/z0;view.oy=my-(my-view.oy)*z1/z0;view.z=z1;clampView()}}
+  const zq=pl===1?(keys[']']?1:0)-(keys['[']?1:0):(keys.e?1:0)-(keys.q?1:0);if(zq){const z0=view.z,z1=clamp(z0*Math.pow(1.0017,zq*dt),.3,28),mx=cw/2,my=ch/2;view.ox=mx-(mx-view.ox)*z1/z0;view.oy=my-(my-view.oy)*z1/z0;view.z=z1;clampView()}}
 document.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')spaceView=svSticky});window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;
-  const kl=e.key.toLowerCase();if('wasdqe'.includes(kl)&&kl.length===1||kl.startsWith('arrow')){if(phase!=='menu'){keys[kl]=true;e.preventDefault()}}
+  const kl=e.key.toLowerCase();if('wasdqe[]'.includes(kl)&&kl.length===1||kl.startsWith('arrow')){if(phase!=='menu'){keys[kl]=true;e.preventDefault()}}
   if(e.key==='Escape'){closeRadial();buildMode=null;$('emojiPop').hidden=true}
   if(e.code==='Space'&&phase!=='menu'){e.preventDefault();if(!e.repeat){spaceView=true}}
-  if(phase==='play'&&/^[0-9]$/.test(e.key)){selectBuild(BAR[(+e.key+9)%10])}});
+  if(phase==='play'&&/^[0-9]$/.test(e.key)){use(0);selectBuild(BAR[(+e.key+9)%10])}});
 const ro=new ResizeObserver(fit);ro.observe(cv);
 
 $('lbToggle').onclick=()=>{$('lb').hidden=!$('lb').hidden};
 $('piEmoji').onclick=()=>{const p=P[focusP];if(p&&p!==me)openEmoji(p.id)};
-$('piAlly').onclick=()=>{const p=P[focusP];if(!p||p===me)return;if(isAlly(0,p.id))breakAlliance(me,p);else requestAlliance(me,p)};
+$('piAlly').onclick=()=>{const p=P[focusP];if(!p||p===me)return;if(isAlly(me.id,p.id))breakAlliance(me,p);else requestAlliance(me,p)};
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').classList.toggle('on',paused);$('pauseBtn').textContent=paused?'▶':'❚❚';toast(paused?'Paused':'Resumed')};
 $('spdBtn').onclick=()=>{speed=speed===1?1.5:speed===1.5?2:1;$('spdBtn').textContent=speed===1?'▶▶':speed+'×';$('spdBtn').classList.toggle('on',speed>1)};
 $('fsBtn').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>toast('Fullscreen is not available here.'))}catch(e){toast('Fullscreen is not available here.')}};
@@ -1455,11 +1490,11 @@ function soloUI(){
   const up=$('unitPick');up.innerHTML='';BAR.forEach(k=>{const b=document.createElement('button');b.className='tile'+(solo.off[k]?' off':'');b.innerHTML=IC[k]+' ';b.append(SN[k]);b.onclick=()=>{solo.off[k]=!solo.off[k];soloUI()};up.append(b)});
   for(const[id,v]of [['slBots','slBotsV'],['slNat','slNatV'],['slPl','slPlV']])$(v).textContent=$(id).value}
 for(const id of ['slBots','slNat','slPl'])$(id).oninput=soloUI;
-$('soloBtn').onclick=()=>{$('solo').hidden=false;soloUI()};$('soloBack').onclick=()=>{$('solo').hidden=true};
+$('soloBtn').onclick=()=>{solo.split=false;$('soloStart').textContent='START GAME';$('solo').hidden=false;soloUI()};$('splitBtn').onclick=()=>{solo.split=true;$('solo').hidden=false;soloUI();$('soloStart').textContent='START 2 PLAYERS'};$('soloBack').onclick=()=>{$('solo').hidden=true};
 $('soloStart').onclick=()=>{$('solo').hidden=true;const M=solo.previews[solo.map];
-  newGame({map:solo.map,diff:solo.diff,teams:solo.mode,nations:+$('slNat').value,players:+$('slPl').value,bots:+$('slBots').value,noNukes:solo.rules.noNukes,randomSpawn:solo.rules.randomSpawn,infGold:solo.rules.infGold,infTroops:solo.rules.infTroops,noAlly:solo.rules.noAlly,passiveBots:solo.rules.passiveBots,goldX2:solo.rules.goldX2,hideNames:solo.rules.hideNames,startGold:+$('opGold').value,troopMul:+$('opTroops').value,immune:+$('opImm').value,winPct:+$('opWin').value,off:Object.assign({},solo.off)},M||undefined)};
+  newGame({split:!!solo.split,map:solo.map,diff:solo.diff,teams:solo.mode,nations:+$('slNat').value,players:+$('slPl').value,bots:+$('slBots').value,noNukes:solo.rules.noNukes,randomSpawn:solo.rules.randomSpawn,infGold:solo.rules.infGold,infTroops:solo.rules.infTroops,noAlly:solo.rules.noAlly,passiveBots:solo.rules.passiveBots,goldX2:solo.rules.goldX2,hideNames:solo.rules.hideNames,startGold:+$('opGold').value,troopMul:+$('opTroops').value,immune:+$('opImm').value,winPct:+$('opWin').value,off:Object.assign({},solo.off)},M||undefined)};
 
-function toMenu(){phase='menu';$('menu').hidden=false;$('hud').hidden=true;$('endscr').hidden=true;$('gset').hidden=true;closeRadial();P=[];me=null;applyMap(menuMap);view.z=1.15;clampView();
+function toMenu(){leaveSplit();phase='menu';$('menu').hidden=false;$('hud').hidden=true;$('endscr').hidden=true;$('gset').hidden=true;closeRadial();P=[];me=null;applyMap(menuMap);view.z=1.15;clampView();
   for(let k=0;k<3;k++)paintLobby(k)}
 $('exitBtn').onclick=()=>{autosave();toMenu()};$('endBtn').onclick=toMenu;
 function setNight(v){settings.night=v;saveSettings();$('nightBtn').classList.toggle('on',v)}$('nightBtn').onclick=()=>{setNight(!settings.night);sfx('click')};$('nightBtn').classList.toggle('on',settings.night);
@@ -1474,7 +1509,9 @@ $('saveFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new Fi
   toast('Imported "'+(d.name||'game')+'"');openSaves(phase==='menu'?'load':'save')}catch(err){toast('That file is not a Borderfall save.')}};r.readAsText(f);e.target.value=''};
 
 function loop(now){requestAnimationFrame(loop);
-  if((phase==='spawn'||phase==='play')&&!paused&&now-lastTickReal>=100/speed){lastTickReal=now;tick();if(phase!=='menu')ui()}
+  if((phase==='spawn'||phase==='play')&&!paused&&now-lastTickReal>=100/speed){lastTickReal=now;tick();if(phase!=='menu'){if(SPLIT){const s0=side;use(0);ui();use(1);ui();use(s0)}else ui()}}
+  if(SPLIT&&phase!=='menu'&&terr){const s0=side;use(0);keyCam(now,0);use(1);keyCam(now,1);
+    for(const k of[0,1]){use(k);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.beginPath();ctx.rect(Math.round(k*cw*dpr),0,Math.round(cw*dpr),Math.round(ch*dpr));ctx.clip();RX=k*cw;try{render(now)}finally{ctx.restore()}}RX=0;use(s0);return}
   keyCam(now);if(terr)render(now)}
 function boot(){paintMyFlag();menuMap=makeMap('world',7);applyMap(menuMap);fit();view.z=1.15;clampView();
 lobbies=[newLobby(45),newLobby(85),newLobby(125)];for(let k=0;k<3;k++)paintLobby(k);
